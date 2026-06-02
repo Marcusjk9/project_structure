@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Config(BaseSettings):
-  app_name: str = MyKewlApp
+  app_name: str = "MyKewlApp"
   db_user: str = ""
   db_password: str = ""
   db_name: str = "test.db"
@@ -9,6 +9,6 @@ class Config(BaseSettings):
 
   @property
   def db_url(self):
-    return {"sqlite:///./{self.db_name}"}
+    return f"sqlite:///./{self.db_name}"
 
 config = Config()

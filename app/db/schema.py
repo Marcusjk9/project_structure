@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, sessionmaker, mapped_column
 
 from app.utils.config import config
@@ -13,4 +13,4 @@ class User(Base):
   __tablename__ = "users"
 
   id: Mapped[int] = mapped_column(primary_key=True)
-  name: Mapped[str] = mapped_column(string, inner=True)
+  name: Mapped[str] = mapped_column(String)

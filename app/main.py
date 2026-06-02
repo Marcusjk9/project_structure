@@ -8,4 +8,4 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title=config.app_name)
 
-app.add_api_route(user, prefix="/api/v1")
+app.include_router(user.router, prefix="/api/v1")
