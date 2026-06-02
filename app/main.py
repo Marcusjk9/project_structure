@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 from utils.config import config
 
-app = FastAPI(T)
+from app.api.v1 import user
+from app.db.schema import Base, engine
 
-@app.get("/")
-def root():
-  return {"health": True}
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title=config.app_name)
+
+app.add_api_route(user, prefix="/api/v1")
