@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, Sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Mapped, sessionmaker
 
 from app.utils.config import config
 
