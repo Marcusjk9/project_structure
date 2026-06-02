@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from utils.config import config
+from app.utils.config import config
 
 from app.api.v1 import user
 from app.db.schema import Base, engine
